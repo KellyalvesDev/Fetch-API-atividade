@@ -1,6 +1,7 @@
 const form = document.getElementById("cadastro-form");
 const toggleThemeBtn = document.getElementById("toggle-theme");
 const crudCrudUrl = "https://crudcrud.com/api/406ccf7ee2ed4658a4cb8b58fa809cc4/usuarios";
+const listaUsuarios = document.getElementById("lista-usuarios");
 
 // Alternar tema (começa claro por padrão)
 toggleThemeBtn.addEventListener("click", () => {
@@ -29,11 +30,46 @@ document.getElementById("cep").addEventListener("blur", async () => {
   }
 });
 
+// Renderizar usuários como cards
+function renderUsuarios(usuarios) {
+  listaUsuarios.innerHTML = "";
+  usuarios.forEach((user) => {
+    const li = document.createElement("li");
+    li.classList.add("usuario-card");
+
+    li.innerHTML = `
+      <div class="usuario-info">
+        <strong>${user.nome}</strong>
+        <span>${user.email}</span>
+      </div>
+      <button class="btn-excluir" data-id="${user._id}">Excluir</button>
+    `;
+
+    listaUsuarios.appendChild(li);
+  });
+
+  // Ativar exclusão
+  document.querySelectorAll(".btn-excluir").forEach((btn) => {
+    btn.addEventListener("click", async (e) => {
+      const id = e.target.getAttribute("data-id");
+      try {
+        const response = await fetch(`${crudCrudUrl}/${id}`, { method: "DELETE" });
+        if (response.ok) {
+          e.target.closest("li").remove();
+        } else {
+          alert("Erro ao excluir usuário");
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    });
+  });
+}
+
 // Salvar no CrudCrud
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
 
-  // Pegar dados do formulário
   const formData = new FormData(form);
   const userData = {};
   formData.forEach((value, key) => {
@@ -49,15 +85,10 @@ form.addEventListener("submit", async (e) => {
 
     if (!response.ok) throw new Error("Erro ao salvar no CrudCrud");
 
-    const data = await response.json();
-    console.log("Usuário salvo:", data);
+    await carregarUsuarios();
+    alert("Cadastro salvo com sucesso!");
 
-    alert("Cadastro salvo com sucesso no CrudCrud!");
-
-    // Limpar formulário
     form.reset();
-
-    // Limpar campos de endereço que são readonly
     document.getElementById("logradouro").value = "";
     document.getElementById("bairro").value = "";
     document.getElementById("cidade").value = "";
@@ -69,17 +100,16 @@ form.addEventListener("submit", async (e) => {
   }
 });
 
-// Restaurar dados salvos no CrudCrud
-window.addEventListener("load", async () => {
+// Buscar usuários e renderizar
+async function carregarUsuarios() {
   try {
     const response = await fetch(crudCrudUrl);
-    if (!response.ok) throw new Error("Erro ao buscar dados no CrudCrud");
-
+    if (!response.ok) throw new Error("Erro ao buscar dados");
     const usuarios = await response.json();
-    console.log("Usuários já cadastrados:", usuarios);
-    // Aqui você pode exibir os usuários em uma tabela ou lista, se quiser
+    renderUsuarios(usuarios);
   } catch (error) {
     console.error(error);
   }
-});
+}
 
+window.addEventListener("load", carregarUsuarios);
