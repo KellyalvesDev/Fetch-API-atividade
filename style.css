@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+/* Tema claro (padrão) */
+:root {
+  --bg-color: #f5f5f5;
+  --card-bg: #ffffff;
+  --text-color: #222;
+  --input-bg: #fff;
+  --accent-color: #0066ff;
+  --accent-gradient: linear-gradient(45deg, #4f8cff, #6a5acd);
+}
+
+/* Tema escuro */
+body.dark {
+  --bg-color: #181818;
+  --card-bg: #1f1f1f;
+  --text-color: #f1f1f1;
+  --input-bg: #2a2a2a;
+  --accent-color: #4f8cff;
+  --accent-gradient: linear-gradient(45deg, #4f8cff, #6a5acd);
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+  transition: background 0.3s, color 0.3s;
+}
+
+.container {
+  max-width: 500px;
+  margin: 50px auto;
+  background: var(--card-bg);
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+#toggle-theme {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: var(--text-color);
+  transition: transform 0.3s;
+}
+
+#toggle-theme:hover {
+  transform: scale(1.2);
+}
+
+form {
+  margin-top: 25px;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 14px 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  background: var(--input-bg);
+  color: var(--text-color);
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-size: 0.9rem;
+  color: #777;
+  pointer-events: none;
+  transition: 0.3s ease;
+  background: var(--card-bg);
+  padding: 0 5px;
+  border-radius: 5px;
+}
+
+input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 8px rgba(79,140,255,0.6);
+}
+
+input:focus + label,
+input:not(:placeholder-shown) + label {
+  top: -8px;
+  left: 8px;
+  font-size: 0.75rem;
+  color: var(--accent-color);
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 14px;
+  background: var(--accent-gradient);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(79,140,255,0.5);
+}
+

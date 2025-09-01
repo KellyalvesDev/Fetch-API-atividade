@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro de Usuário</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Cadastro de Usuário</h1>
+      <button id="toggle-theme">🌙</button>
+    </header>
+
+    <form id="cadastro-form">
+      <div class="input-group">
+        <input type="text" id="nome" name="nome" placeholder=" " required>
+        <label for="nome">Nome Completo</label>
+      </div>
+
+      <div class="input-group">
+        <input type="email" id="email" name="email" placeholder=" " required>
+        <label for="email">E-mail</label>
+      </div>
+
+      <div class="input-group">
+        <input type="text" id="cep" name="cep" maxlength="8" placeholder=" " required>
+        <label for="cep">CEP</label>
+      </div>
+
+      <div class="input-group">
+        <input type="text" id="logradouro" name="logradouro" placeholder=" " readonly>
+        <label for="logradouro">Logradouro</label>
+      </div>
+
+      <div class="input-group">
+        <input type="text" id="bairro" name="bairro" placeholder=" " readonly>
+        <label for="bairro">Bairro</label>
+      </div>
+
+      <div class="input-group">
+        <input type="text" id="cidade" name="cidade" placeholder=" " readonly>
+        <label for="cidade">Cidade</label>
+      </div>
+
+      <div class="input-group">
+        <input type="text" id="uf" name="uf" placeholder=" " readonly>
+        <label for="uf">Estado</label>
+      </div>
+
+      <button type="submit">Salvar Cadastro</button>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
